@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "oxc.oxc-vscode",
+    "EditorConfig.EditorConfig",
+    "vitest.explores",
+    "ms-azuretools.vscode-containers",
+    "prisma.prisma"
+  ]
+}
