@@ -1,17 +1,17 @@
 import { Controller, Get } from '@nestjs/common';
 
 export type HealthStatus = {
-    status: 'ok';
-    uptimeInSeconds: number;
-}
+  status: 'ok';
+  uptimeInSeconds: number;
+};
 
 @Controller('health')
 export class HealthController {
-    @Get()
-    check(): HealthStatus {
-        return {
-            status: 'ok',
-            uptimeInSeconds: process.uptime(),
-        };
-    }
+  @Get()
+  check(): HealthStatus {
+    return {
+      status: 'ok',
+      uptimeInSeconds: process.uptime(),
+    };
+  }
 }

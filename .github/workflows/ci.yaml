@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
   push:
-    branches: [ main ]
+    branches: [main]
 
 concurrency:
   # Define um grupo de concorrência para evitar que múltiplas execuções do mesmo workflow sejam executadas ao mesmo tempo.
@@ -27,8 +27,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run format:check
       - run: npm run lint
-  
+      - run: npm run typecheck
+
   test:
     name: Tests
     runs-on: ubuntu-latest
@@ -41,7 +43,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run test:e2e
-  
+
   build:
     name: Build
     runs-on: ubuntu-latest
